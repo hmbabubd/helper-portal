@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helper - Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; font-weight: 600; }
+        .tab-btn-container { display: flex; justify-content: space-between; margin-bottom: 25px; background: #eee; padding: 5px; border-radius: 8px; }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; cursor: pointer; font-weight: bold; color: #666; border-radius: 6px; transition: 0.3s; }
+        .tab-btn.active { background: #007bff; color: #fff; }
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #555; font-size: 14px; font-weight: 500; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; transition: 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: #007bff; }
+        .btn-submit { width: 100%; padding: 12px; background: #007bff; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-submit:hover { background: #0056b3; }
+        .payment-info { background: #e9ecef; padding: 10px; border-radius: 6px; font-size: 13px; color: #495057; margin-top: 10px; border-left: 4px solid #28a745; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tab-btn-container">
+        <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+        <button class="tab-btn" onclick="switchTab('postjob')">Post Job</button>
+    </div>
+
+    <div id="login-section" class="form-section active">
+        <h2>Welcome Back</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" required placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn-submit">Log In</button>
+        </form>
+    </div>
+
+    <div id="signup-section" class="form-section">
+        <h2>Create Account</h2>
+        <form id="signupForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signUpName" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="signUpEmail" required placeholder="Your email">
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <select id="signUpRole">
+                    <option value="Client">Client (কাজ দিতে চাই)</option>
+                    <option value="Tasker">Tasker (কাজ করতে চাই)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" id="signUpPassword" required placeholder="Min 6 characters">
+            </div>
+            <button type="submit" class="btn-submit">Register</button>
+        </form>
+    </div>
+
+    <div id="postjob-section" class="form-section">
+        <h2>Post a New Task</h2>
+        <form id="jobForm">
+            <div class="form-group">
+                <label>Task Title</label>
+                <input type="text" id="jobTitle" required placeholder="e.g., হোম ডেলিভারি বা বাজার করা">
+            </div>
+            <div class="form-group">
+                <label>Location (Area)</label>
+                <input type="text" id="jobLocation" required placeholder="e.g., ধানমন্ডি, ঢাকা">
+            </div>
+            <div class="form-group">
+                <label>Budget (BDT / USDT)</label>
+                <input type="number" id="jobBudget" required placeholder="Amount">
+            </div>
+            <div class="form-group">
+                <label>Select Payment Gateway</label>
+                <select id="jobGateway">
+                    <option value="bKash">bKash (বিকাশ)</option>
+                    <option value="Nagad">Nagad (নগদ)</option>
+                    <option value="Rocket">Rocket (রকেট)</option>
+                    <option value="RedotPay">RedotPay (USDT)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Transaction ID / Txn Hash</label>
+                <input type="text" id="jobTxn" required placeholder="Enter Transaction Code">
+                <div class="payment-info">
+                    💡 <b>Escrow Safety:</b> আমাদের অফিশিয়াল নাম্বারে টাকা পাঠিয়ে ট্রানজেকশন আইডিটি এখানে দিন।
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Submit & Post Job</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabName) {
+        document.querySelectorAll('.form-section').forEach(section => section.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabName + '-section').classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // আপনার নতুন জেনারেট করা অ্যাপস স্ক্রিপ্ট লিংকটি এখানে সফলভাবে বসানো হয়েছে
+    const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyogjjw7n6nuvmxV7xAhlt9l9QTKuxD4Pn5JMX8ZmuJtPedPQ1qZkVQ9DZ-6fhacTu-rQ/exec";
+
+    // ১. সাইন-আপ হ্যান্ডলার
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData();
+        formData.append("action", "signup");
+        formData.append("name", document.getElementById('signUpName').value);
+        formData.append("email", document.getElementById('signUpEmail').value);
+        formData.append("role", document.getElementById('signUpRole').value);
+        formData.append("password", document.getElementById('signUpPassword').value);
+        
+        alert("Registering account... Please wait...");
+        fetch(APP_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        .then(() => {
+            alert("সফলভাবে অ্যাকাউন্ট তৈরি হয়েছে! এবার Login করুন।");
+            document.getElementById('signupForm').reset();
+            switchTab('login');
+        }).catch(err => alert("Error: " + err));
+    });
+
+    // ২. লগইন হ্যান্ডলার
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData();
+        formData.append("action", "login");
+        formData.append("email", document.getElementById('loginEmail').value);
+        formData.append("password", document.getElementById('loginPassword').value);
+        
+        alert("Logging in... Please wait...");
+        fetch(APP_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        .then(() => {
+            alert("লগইন রিকোয়েস্ট কমপ্লিট!");
+            document.getElementById('loginForm').reset();
+        }).catch(err => alert("Error: " + err));
+    });
+
+    // ৩. জব পোস্টিং হ্যান্ডলার
+    document.getElementById('jobForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData();
+        formData.append("action", "postJob");
+        formData.append("title", document.getElementById('jobTitle').value);
+        formData.append("location", document.getElementById('jobLocation').value);
+        formData.append("budget", document.getElementById('jobBudget').value);
+        formData.append("gateway", document.getElementById('jobGateway').value);
+        formData.append("txn", document.getElementById('jobTxn').value);
+
+        alert("Posting task... Please wait...");
+        fetch(APP_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        .then(() => {
+            alert("টাস্কটি সফলভাবে গুগল শিটে পাঠানো হয়েছে!");
+            document.getElementById('jobForm').reset();
+        }).catch(err => alert("Error: " + err));
+    });
+</script>
+
+</body>
+</html>
